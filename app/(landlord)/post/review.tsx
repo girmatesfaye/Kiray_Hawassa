@@ -23,7 +23,8 @@ export default function PostListingReviewScreen() {
   const { draft, resetDraft } = useListingPostWizard();
   const [publishing, setPublishing] = useState(false);
 
-  const cover = draft.photos.find((photo) => photo.isCover) || draft.photos[0];
+  const photos = draft?.photos || [];
+  const cover = photos.find((photo) => photo.isCover) || photos[0];
 
   const handlePublish = async () => {
     const landlordId = session?.user?.id;
@@ -44,7 +45,8 @@ export default function PostListingReviewScreen() {
     }
   };
 
-  const propertyLabel = TYPE_LABELS[draft.type] || draft.type;
+  const currentType = draft?.type || 'condominium';
+  const propertyLabel = TYPE_LABELS[currentType] || currentType;
 
   return (
     <View className="flex-1 bg-white pt-8 justify-between">
@@ -75,24 +77,24 @@ export default function PostListingReviewScreen() {
               <View className="bg-emerald-50 self-start px-2.5 py-1 rounded-full mb-2">
                 <Text className="text-xs font-bold text-emerald-800">{propertyLabel}</Text>
               </View>
-              <Text className="text-xl font-bold text-gray-900 mb-1">{draft.title || 'Untitled listing'}</Text>
-              <Text className="text-sm text-gray-500 mb-2">{draft.locationText || draft.subcity}</Text>
+              <Text className="text-xl font-bold text-gray-900 mb-1">{draft?.title || 'Untitled listing'}</Text>
+              <Text className="text-sm text-gray-500 mb-2">{draft?.locationText || draft?.subcity}</Text>
               <Text className="text-2xl font-extrabold text-emerald-700">
-                {(Number(draft.price) || 0).toLocaleString()} ETB / month
+                {(Number(draft?.price) || 0).toLocaleString()} ETB / month
               </Text>
 
               {/* Dynamic specs summary */}
               <View className="bg-gray-50 p-3 rounded-xl mt-3 gap-1">
-                {draft.rooms ? <Text className="text-xs text-gray-700 font-semibold">• Rooms: {draft.rooms}</Text> : null}
-                {draft.bathroomType ? <Text className="text-xs text-gray-700 font-semibold">• Bathrooms: {draft.bathroomType}</Text> : null}
-                {draft.floorLevel ? <Text className="text-xs text-gray-700 font-semibold">• Floor Level: {draft.floorLevel}</Text> : null}
-                {draft.spaceAreaSqm ? <Text className="text-xs text-gray-700 font-semibold">• Area: {draft.spaceAreaSqm} sqm</Text> : null}
-                {draft.buildingFloors ? <Text className="text-xs text-gray-700 font-semibold">• Building Floors: {draft.buildingFloors}</Text> : null}
-                {draft.compoundAreaSqm ? <Text className="text-xs text-gray-700 font-semibold">• Compound Area: {draft.compoundAreaSqm} sqm</Text> : null}
-                {draft.landZoning ? <Text className="text-xs text-gray-700 font-semibold">• Zoning: {draft.landZoning}</Text> : null}
+                {draft?.rooms ? <Text className="text-xs text-gray-700 font-semibold">• Rooms: {draft.rooms}</Text> : null}
+                {draft?.bathroomType ? <Text className="text-xs text-gray-700 font-semibold">• Bathrooms: {draft.bathroomType}</Text> : null}
+                {draft?.floorLevel ? <Text className="text-xs text-gray-700 font-semibold">• Floor Level: {draft.floorLevel}</Text> : null}
+                {draft?.spaceAreaSqm ? <Text className="text-xs text-gray-700 font-semibold">• Area: {draft.spaceAreaSqm} sqm</Text> : null}
+                {draft?.buildingFloors ? <Text className="text-xs text-gray-700 font-semibold">• Building Floors: {draft.buildingFloors}</Text> : null}
+                {draft?.compoundAreaSqm ? <Text className="text-xs text-gray-700 font-semibold">• Compound Area: {draft.compoundAreaSqm} sqm</Text> : null}
+                {draft?.landZoning ? <Text className="text-xs text-gray-700 font-semibold">• Zoning: {draft.landZoning}</Text> : null}
               </View>
 
-              <Text className="text-sm text-gray-600 mt-3 leading-5">{draft.description}</Text>
+              <Text className="text-sm text-gray-600 mt-3 leading-5">{draft?.description}</Text>
             </View>
           </View>
 

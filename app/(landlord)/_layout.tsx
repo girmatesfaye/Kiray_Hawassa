@@ -51,7 +51,7 @@ export default function LandlordLayout() {
           }}
         />   
         <Tabs.Screen
-          name="post"
+          name="post/details"
           options={{
             title: 'Post Property',
             tabBarIcon: ({ color, focused }) => (
@@ -71,6 +71,11 @@ export default function LandlordLayout() {
 
         {/* ── Hidden routes — navigable but never in the tab bar ─────── */}
         <Tabs.Screen name="listing/[id]" options={{ href: null }} />
+        <Tabs.Screen name="post/index" options={{ href: null }} />
+        <Tabs.Screen name="post/photos" options={{ href: null }} />
+        <Tabs.Screen name="post/commission" options={{ href: null }} />
+        <Tabs.Screen name="post/review" options={{ href: null }} />
+        <Tabs.Screen name="post/success" options={{ href: null }} />
       </Tabs>
     </ListingPostWizardProvider>
   );

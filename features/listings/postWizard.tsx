@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useMemo, useState, useCallback } from 'react';
 
 export type ListingType =
   | 'condominium'
@@ -128,14 +128,21 @@ const WizardContext = createContext<WizardContextValue | undefined>(undefined);
 export function ListingPostWizardProvider({ children }: { children: React.ReactNode }) {
   const [draft, setDraft] = useState<ListingDraft>(() => createEmptyDraft());
 
+  const resetDraft = useCallback(() => {
+    setDraft(createEmptyDraft());
+  }, []);
+
+  const updateDraft = useCallback((patch: Partial<ListingDraft>) => {
+    setDraft((current) => ({ ...createEmptyDraft(), ...current, ...patch }));
+  }, []);
+
   const value = useMemo<WizardContextValue>(
     () => ({
       draft: { ...createEmptyDraft(), ...draft },
-      resetDraft: () => setDraft(createEmptyDraft()),
-      updateDraft: (patch) =>
-        setDraft((current) => ({ ...createEmptyDraft(), ...current, ...patch })),
+      resetDraft,
+      updateDraft,
     }),
-    [draft]
+    [draft, resetDraft, updateDraft]
   );
 
   return <WizardContext.Provider value={value}>{children}</WizardContext.Provider>;
