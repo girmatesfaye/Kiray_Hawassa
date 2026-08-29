@@ -1,6 +1,14 @@
 import React, { createContext, useContext, useMemo, useState } from 'react';
 
-export type ListingType = 'house' | 'apartment' | 'shop';
+export type ListingType =
+  | 'condominium'
+  | 'apartment'
+  | 'ground_house'
+  | 'full_compound'
+  | 'ground_plus'
+  | 'commercial'
+  | 'warehouse'
+  | 'empty_land';
 
 export type WizardPhoto = {
   id: string;
@@ -26,6 +34,33 @@ export type ListingDraft = {
   hasElectric: boolean;
   subcity: string;
   locationText: string;
+
+  // Dynamic property fields
+  floorLevel: string;
+  hasElevator: boolean;
+  hasWaterTank: boolean;
+  hasParking: boolean;
+  furnishedStatus: string;
+  hasBalcony: boolean;
+  compoundType: string;
+  hasGarden: boolean;
+  compoundAreaSqm: string;
+  hasGuardHouse: boolean;
+  hasServantQuarters: boolean;
+  hasGatedCompound: boolean;
+  parkingCapacity: string;
+  buildingFloors: string;
+  hasGenerator: boolean;
+  spaceAreaSqm: string;
+  streetVisibility: string;
+  suitableFor: string;
+  electricityType: string;
+  ceilingHeightMeters: string;
+  truckAccess: string;
+  isFenced: boolean;
+  landZoning: string;
+  roadAccess: string;
+
   acceptedTerms: boolean;
 };
 
@@ -52,13 +87,39 @@ const createEmptyDraft = (): ListingDraft => ({
   title: '',
   description: '',
   price: '',
-  type: 'house',
+  type: 'condominium',
   rooms: '',
   bathroomType: '',
-  hasWater: false,
-  hasElectric: false,
+  hasWater: true,
+  hasElectric: true,
   subcity: '',
   locationText: '',
+
+  floorLevel: '',
+  hasElevator: false,
+  hasWaterTank: false,
+  hasParking: false,
+  furnishedStatus: 'unfurnished',
+  hasBalcony: false,
+  compoundType: 'private',
+  hasGarden: false,
+  compoundAreaSqm: '',
+  hasGuardHouse: false,
+  hasServantQuarters: false,
+  hasGatedCompound: false,
+  parkingCapacity: '',
+  buildingFloors: 'G+1',
+  hasGenerator: false,
+  spaceAreaSqm: '',
+  streetVisibility: 'main_road',
+  suitableFor: '',
+  electricityType: 'single_phase',
+  ceilingHeightMeters: '',
+  truckAccess: 'heavy_trailer',
+  isFenced: false,
+  landZoning: 'residential',
+  roadAccess: 'asphalt',
+
   acceptedTerms: false,
 });
 
@@ -69,9 +130,10 @@ export function ListingPostWizardProvider({ children }: { children: React.ReactN
 
   const value = useMemo<WizardContextValue>(
     () => ({
-      draft,
+      draft: { ...createEmptyDraft(), ...draft },
       resetDraft: () => setDraft(createEmptyDraft()),
-      updateDraft: (patch) => setDraft((current) => ({ ...current, ...patch })),
+      updateDraft: (patch) =>
+        setDraft((current) => ({ ...createEmptyDraft(), ...current, ...patch })),
     }),
     [draft]
   );

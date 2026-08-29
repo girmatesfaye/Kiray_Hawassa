@@ -7,7 +7,7 @@ import { useAuth } from '@/app/_layout';
 import { uploadListingPhoto } from '@/features/listings/api';
 import { useListingPostWizard, WizardPhoto } from '@/features/listings/postWizard';
 
-export default function PostListingStep1Photos() {
+export default function PostListingStep2Photos() {
   const router = useRouter();
   const { session } = useAuth();
   const { draft, updateDraft } = useListingPostWizard();
@@ -91,7 +91,12 @@ export default function PostListingStep1Photos() {
   return (
     <View className="flex-1 bg-white pt-8 justify-between">
       <View className="flex-1">
-        <HeaderBar title="Post Property - Step 1/4" subtitle="Upload high quality photos" showBack />
+        <HeaderBar
+          title="Post Property - Step 2/4"
+          subtitle="Upload high quality photos"
+          showBack
+          onBackPress={() => router.push('/(landlord)/post/details')}
+        />
 
         <ScrollView className="p-4 flex-1">
           <Text className="text-xl font-bold text-gray-900 mb-1">Upload Photos & Media</Text>
@@ -109,7 +114,7 @@ export default function PostListingStep1Photos() {
             <Text className="text-base font-bold text-emerald-800">
               {uploading ? 'Uploading photos...' : 'Tap to Select Photos'}
             </Text>
-            <Text className="text-xs text-emerald-600 mt-1">Exterior, rooms, bathroom, and utilities</Text>
+            <Text className="text-xs text-emerald-600 mt-1">Exterior, rooms, bathroom, and compound</Text>
           </TouchableOpacity>
 
           <Text className="text-sm font-bold text-gray-700 mb-1">Selected Photos</Text>
@@ -143,7 +148,7 @@ export default function PostListingStep1Photos() {
                         <Text className="text-[10px] font-bold text-white">Cover</Text>
                       </View>
                     )}
-                    {/* Delete button — bottom-right to avoid overlap with top badges */}
+                    {/* Delete button */}
                     <TouchableOpacity
                       onPress={(e) => {
                         e.stopPropagation();
@@ -164,7 +169,7 @@ export default function PostListingStep1Photos() {
 
       <View className="p-4 border-t border-gray-100 bg-white">
         <TouchableOpacity
-          onPress={() => router.push('/(landlord)/post/details')}
+          onPress={() => router.push('/(landlord)/post/commission')}
           disabled={!canProceed}
           activeOpacity={0.8}
           className={`py-4 rounded-xl items-center justify-center shadow-sm ${
@@ -174,7 +179,7 @@ export default function PostListingStep1Photos() {
           <Text className={`text-base font-bold ${!canProceed ? 'text-gray-400' : 'text-white'}`}>
             {photoCount < 3
               ? `Add at least 3 photos (${photoCount}/3)`
-              : 'Next: Property Details'}
+              : 'Next: Terms & Commission (Step 3/4)'}
           </Text>
         </TouchableOpacity>
       </View>

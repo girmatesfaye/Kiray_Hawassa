@@ -71,13 +71,13 @@ export default function LandlordHomeScreen() {
 
       <View className="p-4">
         <TouchableOpacity
-          onPress={() => router.push('/(landlord)/post/photos')}
+          onPress={() => router.push('/(landlord)/post/details')}
           activeOpacity={0.9}
-          className="bg-blue-600 p-4 rounded-2xl flex-row items-center justify-between mb-6 shadow-sm"
+          className="bg-emerald-700 p-4 rounded-2xl flex-row items-center justify-between mb-6 shadow-sm"
         >
           <View>
             <Text className="text-white text-lg font-bold">Post New Property</Text>
-            <Text className="text-blue-100 text-xs mt-0.5">List a house, apartment, or shop</Text>
+            <Text className="text-emerald-100 text-xs mt-0.5">List house, condominium, villa, or commercial</Text>
           </View>
           <View className="w-10 h-10 bg-white/20 rounded-full items-center justify-center">
             <Text className="text-white text-xl font-bold">+</Text>

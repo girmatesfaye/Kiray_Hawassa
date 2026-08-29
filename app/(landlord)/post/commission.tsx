@@ -11,7 +11,12 @@ export default function PostListingStep3Commission() {
   return (
     <View className="flex-1 bg-white pt-8 justify-between">
       <View className="flex-1">
-        <HeaderBar title="Post Property - Step 3/4" subtitle="Commission & Agreement" showBack />
+        <HeaderBar
+          title="Post Property - Step 3/4"
+          subtitle="Commission & Agreement"
+          showBack
+          onBackPress={() => router.push('/(landlord)/post/photos')}
+        />
 
         <ScrollView className="p-4 flex-1">
           <Text className="text-xl font-bold text-gray-900 mb-2">Connector Commission Terms</Text>

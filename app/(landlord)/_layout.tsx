@@ -26,7 +26,7 @@ export default function LandlordLayout() {
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: '#1d4ed8',
+          tabBarActiveTintColor: '#047857',
           tabBarInactiveTintColor: '#9CA3AF',
           tabBarStyle: {
             height: 56 + insets.bottom,
@@ -40,7 +40,7 @@ export default function LandlordLayout() {
           tabBarLabelStyle: { fontSize: 11, fontFamily: FontFamily.semiBold, fontWeight: '600' },
         }}
       >
-        {/* ── 3 visible tabs ─────────────────────────────────────────── */}
+        {/* ── Visible tabs ─────────────────────────────────────────── */}
         <Tabs.Screen
           name="home"
           options={{
@@ -53,13 +53,13 @@ export default function LandlordLayout() {
         <Tabs.Screen
           name="post"
           options={{
-            title: 'Post',
+            title: 'Post Property',
             tabBarIcon: ({ color, focused }) => (
               <Ionicons name={focused ? 'add-circle' : 'add-circle-outline'} size={22} color={color} />
             ),
           }}
         />
-          <Tabs.Screen
+        <Tabs.Screen
           name="profile"
           options={{
             title: 'Profile',
@@ -69,15 +69,8 @@ export default function LandlordLayout() {
           }}
         />
 
-
         {/* ── Hidden routes — navigable but never in the tab bar ─────── */}
         <Tabs.Screen name="listing/[id]" options={{ href: null }} />
-        {/* Post wizard sub-steps — reached by navigating forward, not the tab bar */}
-        <Tabs.Screen name="post/photos" options={{ href: null }} />
-        <Tabs.Screen name="post/details" options={{ href: null }} />
-        <Tabs.Screen name="post/commission" options={{ href: null }} />
-        <Tabs.Screen name="post/review" options={{ href: null }} />
-        <Tabs.Screen name="post/success" options={{ href: null }} />
       </Tabs>
     </ListingPostWizardProvider>
   );
