@@ -1,11 +1,11 @@
-import { Tabs, Redirect } from 'expo-router';
-import { View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@/app/_layout';
 import { Colors } from '@/constants/colors';
 import { FontFamily } from '@/constants/typography';
 import { ListingPostWizardProvider } from '@/features/listings/postWizard';
+import { Ionicons } from '@expo/vector-icons';
+import { Redirect, Tabs } from 'expo-router';
+import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function LandlordLayout() {
   const { role, isLoading } = useAuth();
@@ -49,7 +49,7 @@ export default function LandlordLayout() {
               <Ionicons name={focused ? 'home' : 'home-outline'} size={22} color={color} />
             ),
           }}
-        />
+        />   
         <Tabs.Screen
           name="post"
           options={{
@@ -59,7 +59,7 @@ export default function LandlordLayout() {
             ),
           }}
         />
-        <Tabs.Screen
+          <Tabs.Screen
           name="profile"
           options={{
             title: 'Profile',
@@ -68,6 +68,7 @@ export default function LandlordLayout() {
             ),
           }}
         />
+
 
         {/* ── Hidden routes — navigable but never in the tab bar ─────── */}
         <Tabs.Screen name="listing/[id]" options={{ href: null }} />

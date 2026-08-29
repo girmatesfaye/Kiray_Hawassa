@@ -11,7 +11,14 @@ import {
   Platform,
   Pressable,
 } from 'react-native';
-import Animated, { FadeIn, SlideInUp, SlideOutDown, Easing } from 'react-native-reanimated';
+import Animated, {
+  FadeIn,
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+  Easing,
+  runOnJS,
+} from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { fetchListings, getCoverUrl } from '@/features/listings/api';
@@ -38,6 +45,26 @@ export default function BrowseScreen() {
   const [draftSubcity, setDraftSubcity] = useState('');
   const [draftMaxPrice, setDraftMaxPrice] = useState('');
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+  // sheet animation — translateY: 600 = hidden below screen, 0 = fully visible
+  const sheetY = useSharedValue(600);
+  const sheetAnimStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: sheetY.value }],
+  }));
+
+  const openSheet = () => {
+    sheetY.value = 600;
+    setFilterSheetOpen(true);
+    // one frame delay lets the Modal fully mount before we start animating
+    setTimeout(() => {
+      sheetY.value = withTiming(0, { duration: 340, easing: Easing.out(Easing.cubic) });
+    }, 16);
+  };
+
+  const closeSheet = () => {
+    sheetY.value = withTiming(600, { duration: 260, easing: Easing.in(Easing.cubic) }, (finished) => {
+      if (finished) runOnJS(setFilterSheetOpen)(false);
+    });
+  };
 
   const [listings, setListings] = useState<ListingWithPhotos[]>([]);
   const [loading, setLoading] = useState(true);
@@ -87,14 +114,14 @@ export default function BrowseScreen() {
     // Seed draft with currently applied filters
     setDraftSubcity(subcity);
     setDraftMaxPrice(maxPrice);
-    setFilterSheetOpen(true);
+    openSheet();
   };
 
   const applyFilters = () => {
     setSubcity(draftSubcity);
     setMaxPrice(draftMaxPrice);
-    setFilterSheetOpen(false);
     loadListingsWithParams(search, draftSubcity, draftMaxPrice);
+    closeSheet();
   };
 
   const clearFilters = () => {
@@ -102,8 +129,8 @@ export default function BrowseScreen() {
     setDraftMaxPrice('');
     setSubcity('');
     setMaxPrice('');
-    setFilterSheetOpen(false);
     loadListingsWithParams(search, '', '');
+    closeSheet();
   };
 
   return (
@@ -262,24 +289,25 @@ export default function BrowseScreen() {
         visible={filterSheetOpen}
         transparent
         animationType="none"
-        onRequestClose={() => setFilterSheetOpen(false)}
+        onRequestClose={closeSheet}
+        statusBarTranslucent
       >
         <Pressable
-          style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' }}
-          onPress={() => setFilterSheetOpen(false)}
+          style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' }}
+          onPress={closeSheet}
         >
           <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <Animated.View
-              entering={SlideInUp.duration(320).easing(Easing.out(Easing.cubic))}
-              exiting={SlideOutDown.duration(220).easing(Easing.in(Easing.cubic))}
-              style={{
-                backgroundColor: '#FFFFFF',
-                borderTopLeftRadius: 24,
-                borderTopRightRadius: 24,
-                padding: 24,
-                paddingBottom: 40,
-              }}
-              // Prevent tap-through to backdrop
+              style={[
+                {
+                  backgroundColor: '#FFFFFF',
+                  borderTopLeftRadius: 24,
+                  borderTopRightRadius: 24,
+                  padding: 24,
+                  paddingBottom: 40,
+                },
+                sheetAnimStyle,
+              ]}
               onStartShouldSetResponder={() => true}
             >
               {/* Sheet handle */}
