@@ -60,170 +60,184 @@ export default function LandlordProfileScreen() {
 
   return (
     <View className="flex-1 bg-[#f9f9ff] pt-8">
-      {/* Top Navigation Header */}
+      {/* Header Bar */}
       <View className="flex-row items-center justify-between px-5 py-3.5 bg-white border-b border-gray-100">
-        <View className="flex-row items-center gap-2">
-          <Text className="text-2xl font-extrabold text-[#a93200]">Kira</Text>
-        </View>
+        <Text className="text-xl font-bold text-[#151c27]">Profile</Text>
         <TouchableOpacity
-          onPress={() => router.push('/notifications')}
-          className="p-2 rounded-full bg-gray-100 active:bg-gray-200 relative"
+          onPress={() => Alert.alert('Settings', 'Account and preference settings.')}
+          className="w-10 h-10 items-center justify-center rounded-full bg-gray-100 active:bg-gray-200"
         >
-          <Ionicons name="notifications-outline" size={22} color="#151c27" />
-          <View className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white" />
+          <Ionicons name="settings-outline" size={20} color="#151c27" />
         </TouchableOpacity>
       </View>
 
-      <ScrollView className="flex-1 px-5 pt-6 pb-8" showsVerticalScrollIndicator={false}>
-        {/* Profile Header */}
-        <View className="items-center mb-6">
-          <View className="relative mb-3">
+      <ScrollView className="flex-1 pt-6 pb-8" showsVerticalScrollIndicator={false}>
+        {/* Profile Header Section */}
+        <View className="items-center px-5 mb-6">
+          <View className="relative mb-4">
             {!imageError ? (
               <Image
                 source={{ uri: avatarSource }}
-                className="w-24 h-24 rounded-full border-2 border-gray-200 object-cover"
+                className="w-28 h-28 rounded-full border-4 border-white shadow-md object-cover"
                 onError={() => setImageError(true)}
               />
             ) : (
-              <View className="w-24 h-24 rounded-full bg-amber-100 border-2 border-amber-200 items-center justify-center">
-                <Text className="text-3xl font-bold text-amber-800">{initials}</Text>
+              <View className="w-28 h-28 rounded-full bg-[#c6e7d7] border-4 border-white items-center justify-center shadow-md">
+                <Text className="text-3xl font-bold text-[#4b695c]">{initials}</Text>
               </View>
             )}
-            <View className="absolute bottom-0 right-0 bg-[#476558] rounded-full p-1 shadow-md border-2 border-white items-center justify-center">
-              <Ionicons name="checkmark-sharp" size={12} color="#ffffff" />
+            <View className="absolute bottom-1 right-1 bg-[#476558] rounded-full w-8 h-8 items-center justify-center border-2 border-white shadow-sm">
+              <Ionicons name="checkmark-sharp" size={16} color="#ffffff" />
             </View>
           </View>
 
-          <Text className="text-2xl font-bold text-[#151c27] mb-1">
+          <Text className="text-2xl font-bold text-[#151c27] mb-0.5">
             {profile?.full_name ?? 'Abebe Kebede'}
           </Text>
+          <Text className="text-sm font-medium text-gray-500 mb-3">Property Owner</Text>
 
-          <View className="bg-[#cf4510]/10 px-3.5 py-1 rounded-full mb-6">
-            <Text className="text-xs font-semibold text-[#a93200]">Landlord</Text>
+          <View className="flex-row items-center gap-1.5 bg-[#c6e7d7] px-3.5 py-1.5 rounded-full mb-5">
+            <Ionicons name="shield-checkmark-outline" size={14} color="#4b695c" />
+            <Text className="text-xs font-semibold text-[#4b695c]">Verified Landlord</Text>
           </View>
 
           {/* Stats/Highlights */}
           <View className="flex-row justify-between items-center w-full bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
             <View className="flex-1 items-center">
-              <Text className="text-xl font-bold text-[#151c27]">{stats.active}</Text>
+              <Text className="text-xl font-bold text-[#476558]">{stats.active}</Text>
               <Text className="text-xs font-medium text-gray-500 mt-0.5">Active Listings</Text>
             </View>
             <View className="h-8 w-[1px] bg-gray-200" />
             <View className="flex-1 items-center">
-              <Text className="text-xl font-bold text-[#151c27]">{stats.interests}</Text>
+              <Text className="text-xl font-bold text-[#476558]">{stats.interests}</Text>
               <Text className="text-xs font-medium text-gray-500 mt-0.5">Interests Received</Text>
             </View>
             <View className="h-8 w-[1px] bg-gray-200" />
             <View className="flex-1 items-center">
-              <Text className="text-xl font-bold text-[#151c27]">{stats.taken}</Text>
+              <Text className="text-xl font-bold text-[#476558]">{stats.taken}</Text>
               <Text className="text-xs font-medium text-gray-500 mt-0.5">Listings Taken</Text>
             </View>
           </View>
         </View>
 
-        {/* Menu List */}
-        <View className="gap-2.5 mb-8">
-          <TouchableOpacity
-            onPress={() => router.push('/(landlord)/home')}
-            activeOpacity={0.7}
-            className="flex-row items-center justify-between p-4 bg-white rounded-2xl shadow-sm border border-gray-100 active:bg-gray-50"
-          >
-            <View className="flex-row items-center gap-3.5">
-              <View className="w-10 h-10 rounded-full bg-orange-50 items-center justify-center">
-                <Ionicons name="grid-outline" size={20} color="#a93200" />
+        {/* Menu / Settings List */}
+        <View className="px-5 mb-8">
+          <View className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden divide-y divide-gray-100">
+            <TouchableOpacity
+              onPress={() => router.push('/(landlord)/home')}
+              activeOpacity={0.7}
+              className="flex-row items-center justify-between p-4 active:bg-gray-50"
+            >
+              <View className="flex-row items-center gap-3.5">
+                <View className="w-10 h-10 rounded-full bg-[#c6e7d7]/40 items-center justify-center">
+                  <Ionicons name="grid-outline" size={20} color="#476558" />
+                </View>
+                <Text className="text-base font-semibold text-[#151c27]">My Listings</Text>
               </View>
-              <Text className="text-base font-semibold text-[#151c27]">My Listings</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
-          </TouchableOpacity>
+              <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            onPress={() => router.push('/(tenant)/browse')}
-            activeOpacity={0.7}
-            className="flex-row items-center justify-between p-4 bg-white rounded-2xl shadow-sm border border-gray-100 active:bg-gray-50"
-          >
-            <View className="flex-row items-center gap-3.5">
-              <View className="w-10 h-10 rounded-full bg-orange-50 items-center justify-center">
-                <Ionicons name="bookmark-outline" size={20} color="#a93200" />
+            <TouchableOpacity
+              onPress={() => router.push('/(landlord)/post/photos')}
+              activeOpacity={0.7}
+              className="flex-row items-center justify-between p-4 active:bg-gray-50"
+            >
+              <View className="flex-row items-center gap-3.5">
+                <View className="w-10 h-10 rounded-full bg-[#c6e7d7]/40 items-center justify-center">
+                  <Ionicons name="add-circle-outline" size={20} color="#476558" />
+                </View>
+                <Text className="text-base font-semibold text-[#151c27]">Post New Property</Text>
               </View>
-              <Text className="text-base font-semibold text-[#151c27]">Saved Items</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
-          </TouchableOpacity>
+              <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            onPress={() => router.push('/notifications')}
-            activeOpacity={0.7}
-            className="flex-row items-center justify-between p-4 bg-white rounded-2xl shadow-sm border border-gray-100 active:bg-gray-50"
-          >
-            <View className="flex-row items-center gap-3.5">
-              <View className="w-10 h-10 rounded-full bg-orange-50 items-center justify-center relative">
-                <Ionicons name="notifications-outline" size={20} color="#a93200" />
-                <View className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full" />
+            <TouchableOpacity
+              onPress={() => router.push('/(tenant)/browse')}
+              activeOpacity={0.7}
+              className="flex-row items-center justify-between p-4 active:bg-gray-50"
+            >
+              <View className="flex-row items-center gap-3.5">
+                <View className="w-10 h-10 rounded-full bg-[#c6e7d7]/40 items-center justify-center">
+                  <Ionicons name="bookmark-outline" size={20} color="#476558" />
+                </View>
+                <Text className="text-base font-semibold text-[#151c27]">Saved Items</Text>
               </View>
-              <Text className="text-base font-semibold text-[#151c27]">Notifications</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
-          </TouchableOpacity>
+              <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            onPress={() => router.push('/(onboarding)/role-choice')}
-            activeOpacity={0.7}
-            className="flex-row items-center justify-between p-4 bg-white rounded-2xl shadow-sm border border-gray-100 active:bg-gray-50"
-          >
-            <View className="flex-row items-center gap-3.5">
-              <View className="w-10 h-10 rounded-full bg-orange-50 items-center justify-center">
-                <Ionicons name="swap-horizontal-outline" size={20} color="#a93200" />
+            <TouchableOpacity
+              onPress={() => router.push('/(onboarding)/role-choice')}
+              activeOpacity={0.7}
+              className="flex-row items-center justify-between p-4 active:bg-gray-50"
+            >
+              <View className="flex-row items-center gap-3.5">
+                <View className="w-10 h-10 rounded-full bg-[#c6e7d7]/40 items-center justify-center">
+                  <Ionicons name="swap-horizontal-outline" size={20} color="#476558" />
+                </View>
+                <Text className="text-base font-semibold text-[#151c27]">Switch Mode / Role</Text>
               </View>
-              <Text className="text-base font-semibold text-[#151c27]">Switch Mode / Role</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
-          </TouchableOpacity>
+              <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            onPress={() => Alert.alert('Settings', 'Account and notification preferences.')}
-            activeOpacity={0.7}
-            className="flex-row items-center justify-between p-4 bg-white rounded-2xl shadow-sm border border-gray-100 active:bg-gray-50"
-          >
-            <View className="flex-row items-center gap-3.5">
-              <View className="w-10 h-10 rounded-full bg-orange-50 items-center justify-center">
-                <Ionicons name="settings-outline" size={20} color="#a93200" />
+            <TouchableOpacity
+              onPress={() => router.push('/notifications')}
+              activeOpacity={0.7}
+              className="flex-row items-center justify-between p-4 active:bg-gray-50"
+            >
+              <View className="flex-row items-center gap-3.5">
+                <View className="w-10 h-10 rounded-full bg-[#c6e7d7]/40 items-center justify-center relative">
+                  <Ionicons name="notifications-outline" size={20} color="#476558" />
+                  <View className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full" />
+                </View>
+                <Text className="text-base font-semibold text-[#151c27]">Notification Settings</Text>
               </View>
-              <Text className="text-base font-semibold text-[#151c27]">Settings</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
-          </TouchableOpacity>
+              <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            onPress={() => Alert.alert('Help & Support', 'Reach out to Kiray Hawassa support team at support@kirayhawassa.com')}
-            activeOpacity={0.7}
-            className="flex-row items-center justify-between p-4 bg-white rounded-2xl shadow-sm border border-gray-100 active:bg-gray-50"
-          >
-            <View className="flex-row items-center gap-3.5">
-              <View className="w-10 h-10 rounded-full bg-orange-50 items-center justify-center">
-                <Ionicons name="help-circle-outline" size={20} color="#a93200" />
+            <TouchableOpacity
+              onPress={() => Alert.alert('Settings', 'Account and notification preferences.')}
+              activeOpacity={0.7}
+              className="flex-row items-center justify-between p-4 active:bg-gray-50"
+            >
+              <View className="flex-row items-center gap-3.5">
+                <View className="w-10 h-10 rounded-full bg-[#c6e7d7]/40 items-center justify-center">
+                  <Ionicons name="settings-outline" size={20} color="#476558" />
+                </View>
+                <Text className="text-base font-semibold text-[#151c27]">Settings</Text>
               </View>
-              <Text className="text-base font-semibold text-[#151c27]">Help & Support</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
-          </TouchableOpacity>
+              <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
+            </TouchableOpacity>
 
-          {/* Log Out */}
-          <TouchableOpacity
-            onPress={handleSignOut}
-            activeOpacity={0.7}
-            className="flex-row items-center justify-between p-4 bg-red-50/80 rounded-2xl border border-red-100 mt-2 active:bg-red-100/50"
-          >
-            <View className="flex-row items-center gap-3.5">
-              <View className="w-10 h-10 rounded-full bg-red-100 items-center justify-center">
-                <Ionicons name="log-out-outline" size={20} color="#ba1a1a" />
+            <TouchableOpacity
+              onPress={() => Alert.alert('Help & Support', 'Reach out to Kiray Hawassa support team at support@kirayhawassa.com')}
+              activeOpacity={0.7}
+              className="flex-row items-center justify-between p-4 active:bg-gray-50"
+            >
+              <View className="flex-row items-center gap-3.5">
+                <View className="w-10 h-10 rounded-full bg-[#c6e7d7]/40 items-center justify-center">
+                  <Ionicons name="help-circle-outline" size={20} color="#476558" />
+                </View>
+                <Text className="text-base font-semibold text-[#151c27]">Help & Support</Text>
               </View>
-              <Text className="text-base font-bold text-[#ba1a1a]">Log Out</Text>
-            </View>
-          </TouchableOpacity>
+              <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
+            </TouchableOpacity>
+
+            {/* Log Out */}
+            <TouchableOpacity
+              onPress={handleSignOut}
+              activeOpacity={0.7}
+              className="flex-row items-center justify-between p-4 bg-red-50/80 active:bg-red-100/50"
+            >
+              <View className="flex-row items-center gap-3.5">
+                <View className="w-10 h-10 rounded-full bg-red-100 items-center justify-center">
+                  <Ionicons name="log-out-outline" size={20} color="#ba1a1a" />
+                </View>
+                <Text className="text-base font-bold text-[#ba1a1a]">Log Out</Text>
+              </View>
+            </TouchableOpacity>
+          </View>
         </View>
       </ScrollView>
     </View>
   );
 }
-

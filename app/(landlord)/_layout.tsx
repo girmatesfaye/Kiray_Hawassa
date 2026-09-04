@@ -26,7 +26,7 @@ export default function LandlordLayout() {
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: '#1d4ed8',
+          tabBarActiveTintColor: '#476558',
           tabBarInactiveTintColor: '#9CA3AF',
           tabBarStyle: {
             height: 56 + insets.bottom,
@@ -40,7 +40,7 @@ export default function LandlordLayout() {
           tabBarLabelStyle: { fontSize: 11, fontFamily: FontFamily.semiBold, fontWeight: '600' },
         }}
       >
-        {/* ── 3 visible tabs ─────────────────────────────────────────── */}
+        {/* ── Visible tabs ─────────────────────────────────────────── */}
         <Tabs.Screen
           name="home"
           options={{
@@ -51,15 +51,15 @@ export default function LandlordLayout() {
           }}
         />   
         <Tabs.Screen
-          name="post"
+          name="post/index"
           options={{
-            title: 'Post',
+            title: 'Post Property',
             tabBarIcon: ({ color, focused }) => (
               <Ionicons name={focused ? 'add-circle' : 'add-circle-outline'} size={22} color={color} />
             ),
           }}
         />
-          <Tabs.Screen
+        <Tabs.Screen
           name="profile"
           options={{
             title: 'Profile',
@@ -68,7 +68,6 @@ export default function LandlordLayout() {
             ),
           }}
         />
-
 
         {/* ── Hidden routes — navigable but never in the tab bar ─────── */}
         <Tabs.Screen name="listing/[id]" options={{ href: null }} />
